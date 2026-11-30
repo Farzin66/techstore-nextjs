@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ProductFormData } from "@/types/dashboard/productForm";
 import { Sliders } from "lucide-react";
 
 interface SpecificationsProps {
@@ -13,28 +14,7 @@ interface SpecificationsProps {
     title: string;
     value: string;
   }[];
-  onChange: React.Dispatch<
-    React.SetStateAction<{
-      name: string;
-      brand: string;
-      description: string;
-      mainImage: string;
-      images: string[];
-      price: string;
-      regularPrice: string;
-      category: string;
-      stock: string;
-      code: string;
-      keyFeatures: {
-        title: string;
-        value: string;
-      }[];
-      technicalSpecifications: {
-        title: string;
-        value: string;
-      }[];
-    }>
-  >;
+  onChange: React.Dispatch<React.SetStateAction<ProductFormData>>;
 }
 
 const Specifications: React.FC<SpecificationsProps> = ({
@@ -136,4 +116,3 @@ const Specifications: React.FC<SpecificationsProps> = ({
 };
 
 export default Specifications;
-

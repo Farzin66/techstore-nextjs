@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import {
   ArrowRight,
   Eye,
@@ -28,25 +28,25 @@ const page = () => {
     setError("");
     setIsLoading(true);
 
-    try{
+    try {
       const result = await signIn("credentials", {
         email,
         password,
         redirect: false,
       });
-      if (result?.error){
-        setError(result.error)
+      if (result?.error) {
+        setError(result.error);
         return;
       }
 
       router.push("/");
-    }catch(error){
+    } catch (error) {
       console.error("Login error:", error);
       setError("Something went wrong. Please try again.");
-    }finally{
+    } finally {
       setIsLoading(false);
     }
-}
+  };
   return (
     <main className="min-h-[70vh]">
       <div className="min-h-[90vh] w-full flex items-center justify-center bg-[#fafafa] py-12 px-4 sm:px-6 relative overflow-hidden">
@@ -100,6 +100,7 @@ const page = () => {
                 </div>
                 <div className="relative group">
                   <Lock className="w-[20px] h-[20px] absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors" />
+
                   <input
                     required
                     value={password}
@@ -107,12 +108,8 @@ const page = () => {
                     className="w-full pl-14 pr-14 py-4 bg-slate-50 rounded-2xl border-2 border-transparent focus:bg-white focus:border-primary/20 focus:ring-4 focus:ring-primary/5 transition-all font-bold text-slate-900 placeholder:text-slate-300"
                     placeholder="••••••••"
                     type={showPassword ? "text" : "password"}
-                  ></input>
-                  {error && (
-                    <p className="text-sm text-red-500 font-bold">
-                      {error}
-                    </p>
-                  )}
+                  />
+
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
@@ -121,6 +118,12 @@ const page = () => {
                     <Eye className="w-[20px] h-[20px]" />
                   </button>
                 </div>
+
+                {error && (
+                  <p className="text-sm text-red-500 font-bold" role="alert">
+                    {error}
+                  </p>
+                )}
               </div>
               <button
                 type="submit"
@@ -192,6 +195,5 @@ const page = () => {
     </main>
   );
 };
-
 
 export default page;

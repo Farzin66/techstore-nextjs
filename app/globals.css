@@ -20,14 +20,6 @@
   --neutral-gray: #f3f4f6; /* Gray-100 */
 }
 
-:root {
-  --background: #ffffff;
-  --foreground: #111827; /* Gray-900 */
-  --primary: #22c55e; /* Green-500 */
-  --primary-light: #86efac; /* Green-300 */
-  --primary-dark: #16a34a; /* Green-600 */
-  --neutral-gray: #f3f4f6; /* Gray-100 */
-}
 
 body {
   background: var(--background);

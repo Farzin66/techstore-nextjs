@@ -1,4 +1,4 @@
-import { ClubStat } from "@/types/club-Stat";
+import { ClubStat } from "@/types/club-stat";
 
 
 export const clubStats: ClubStat[] = [

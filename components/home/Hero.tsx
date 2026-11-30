@@ -32,7 +32,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="relative flex items-center overflow-hidden bg-white pb-6 pt-6 lg:h-[75vh] lg:pb-0 lg:pt-10">
+    <section className="relative flex items-center overflow-hidden bg-white pb-6 pt-6 xl:h-[75vh] lg:pb-0 lg:pt-10">
       <div className="absolute inset-0 -z-10 bg-green-50" />
 
       <div className="absolute left-[-5%] top-10 h-48 w-48 animate-pulse rounded-full bg-green-200/30 blur-3xl lg:h-64 lg:w-64" />
@@ -98,7 +98,7 @@ const Hero = () => {
               }`}
             >
               <div className="relative z-10 mx-auto max-w-full p-2">
-                <div className="group relative flex h-62.5 w-full items-center justify-center sm:h-112.5 lg:h-137.5">
+                <div className="relative group h-[250px] sm:h-[450px] lg:h-[550px] w-full flex items-center justify-center">
                   <div className="absolute inset-0 -z-10 rounded-[30px] bg-white/20 blur-3xl sm:rounded-[40px]" />
 
                   <div className="absolute left-0 top-[10%] hidden rounded-xl border border-green-50 bg-white p-2 shadow-lg sm:block">
@@ -110,7 +110,8 @@ const Hero = () => {
                     alt={currentHero.imageAlt}
                     width={800}
                     height={800}
-                    priority={currentSlide === 0}
+                    sizes="(max-width: 1279px) 80vw, 40vw"
+                    loading={currentSlide === 0 ? "eager" : "lazy"}
                     className="max-h-[85%] max-w-[85%] object-contain p-4 drop-shadow-[0_15px_30px_rgba(34,197,94,0.1)] lg:p-0"
                   />
 

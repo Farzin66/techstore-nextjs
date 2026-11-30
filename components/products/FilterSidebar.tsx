@@ -7,7 +7,6 @@ import { useEffect, useState } from "react";
 import { useDebounce } from "@/app/hooks/useDebounce";
 import ProductSearch from "../ui/ProductSearch";
 
-
 const FilterSidebar = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -19,52 +18,63 @@ const FilterSidebar = () => {
   const debouncedMaxPrice = useDebounce(maxPrice, 500);
 
   useEffect(() => {
-    const params = new URLSearchParams(searchParams);
+    setMinPrice(searchParams.get("minPrice") || "");
+    setMaxPrice(searchParams.get("maxPrice") || "");
+  }, [searchParams]);
 
-    
-    if (debouncedMinPrice.trim()) {
-      params.set("minPrice", debouncedMinPrice);
-    } else {
-      params.delete("minPrice");
-    }
+ useEffect(() => {
+  const currentMinPrice = searchParams.get("minPrice") || "";
+  const currentMaxPrice = searchParams.get("maxPrice") || "";
 
-    if (debouncedMaxPrice.trim()) {
-      params.set("maxPrice", debouncedMaxPrice);
-    } else {
-      params.delete("maxPrice");
-    }
+  if (
+    currentMinPrice === debouncedMinPrice.trim() &&
+    currentMaxPrice === debouncedMaxPrice.trim()
+  ) {
+    return;
+  }
 
-    const query = params.toString();
+  const params = new URLSearchParams(searchParams.toString());
 
-    const newUrl = query ? `/products?${query}` : "/products";
+  if (debouncedMinPrice.trim()) {
+    params.set("minPrice", debouncedMinPrice.trim());
+  } else {
+    params.delete("minPrice");
+  }
 
-    const currentUrl = window.location.pathname + window.location.search;
+  if (debouncedMaxPrice.trim()) {
+    params.set("maxPrice", debouncedMaxPrice.trim());
+  } else {
+    params.delete("maxPrice");
+  }
+  params.delete("page");
 
-    if (currentUrl !== newUrl) {
-      router.replace(newUrl);
-    }
-  }, [debouncedMinPrice, debouncedMaxPrice, router, searchParams]);
+  const query = params.toString();
+  router.replace(query ? `/products?${query}` : "/products");
+
+}, [debouncedMinPrice, debouncedMaxPrice, router, searchParams]);
 
   function categoryClickHandler(slug: string) {
     const params = new URLSearchParams(searchParams);
-    if (currentCategory === slug) {
-    params.delete("category");
-  } else {
-    params.set("category", slug);
-  }
+
+    if (slug === "all" || currentCategory === slug) {
+      params.delete("category");
+    } else {
+      params.set("category", slug);
+    }
+
     params.delete("page");
     router.replace(`/products?${params.toString()}`);
   }
 
-  function resetPriceLimitHandler(){
+  function resetPriceLimitHandler() {
     const params = new URLSearchParams(searchParams);
     setMinPrice("");
     setMaxPrice("");
     params.delete("minPrice");
     params.delete("maxPrice");
+    params.delete("page");
     const query = params.toString();
     router.replace(query ? `/products?${query}` : "/products");
-    
   }
 
   return (
@@ -83,6 +93,7 @@ const FilterSidebar = () => {
               return (
                 <div key={id} className="relative group/parent">
                   <button
+                    type="button"
                     onClick={() => categoryClickHandler(slug)}
                     className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-all group 
                       ${isActive ? "bg-primary/5 text-primary" : "text-slate-500 hover:bg-gray-50 hover:text-slate-900"}`}
@@ -134,13 +145,15 @@ const FilterSidebar = () => {
               ></input>
             </div>
           </div>
-          {
-            (minPrice || maxPrice) && (
-              <button 
+          {(minPrice || maxPrice) && (
+            <button
+              type="button"
               onClick={resetPriceLimitHandler}
-              className="text-[10px] font-bold text-primary hover:underline uppercase tracking-widest">Reset Price</button>
-            )
-          }
+              className="text-[10px] font-bold text-primary hover:underline uppercase tracking-widest"
+            >
+              Reset Price
+            </button>
+          )}
         </div>
       </div>
       <div className="bg-slate-900 rounded-[32px] p-8 text-white relative overflow-hidden group shadow-xl">

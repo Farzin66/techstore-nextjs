@@ -18,7 +18,7 @@ const DashboardUsersPage = async () => {
 
   return (
     <div className="mb-10 space-y-6">
-      <UsersBanner />
+      <UsersBanner usersCount={users.length} />
       <UsersManagementPanel users={users} />
     </div>
   );

@@ -4,13 +4,15 @@ import { FAQ } from "@/types/faq";
 interface FAQItemProps {
   faq: FAQ;
   isOpen: boolean;
+  onToggle: () => void;
 }
 
-const FAQItem = ({ faq, isOpen }: FAQItemProps) => {
+const FAQItem = ({ faq, isOpen, onToggle }: FAQItemProps) => {
   return (
     <div className="border-b border-gray-50 last:border-0 pb-4">
       <button
         type="button"
+        onClick={onToggle}
         className="w-full flex items-center justify-between py-4 text-left group"
       >
         <span className="font-bold transition-colors text-gray-600 group-hover:text-primary">

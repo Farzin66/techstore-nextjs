@@ -3,18 +3,32 @@
 import { useDebounce } from "@/app/hooks/useDebounce";
 import { Search } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 const ProductSearch = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const [searchTerm, setSearchTerm] = useState(searchParams.get("search") || "");
+  const [searchTerm, setSearchTerm] = useState(
+    searchParams.get("search") || "",
+  );
 
   const debouncedSearch = useDebounce(searchTerm, 500);
 
+  const skipNextSearchEffect = useRef(false);
+
   useEffect(() => {
+    setSearchTerm(searchParams.get("search") || "");
+    skipNextSearchEffect.current = true;
+  }, [searchParams]);
+
+  useEffect(() => {
+    if (skipNextSearchEffect.current) {
+      skipNextSearchEffect.current = false;
+      return;
+    }
     const params = new URLSearchParams(searchParams);
+    params.delete("page");
 
     if (debouncedSearch.trim()) {
       params.set("search", debouncedSearch);
@@ -52,6 +66,7 @@ const ProductSearch = () => {
         <input
           type="text"
           placeholder="Search products..."
+          aria-label="Search products"
           value={searchTerm}
           onChange={searchInputChangeHandler}
           className="w-full pl-12 pr-4 py-3.5 bg-gray-50/50 border border-transparent rounded-2xl focus:bg-white focus:border-primary transition-all text-sm font-semibold outline-none"

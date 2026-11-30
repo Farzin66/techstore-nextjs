@@ -18,6 +18,8 @@ const OverviewRevenueStream = ({ orders }: OverviewRevenueStreamProps) => {
         const orderDate = new Date(order.createdAt);
 
         return (
+          order.paymentStatus === "Paid" &&
+          order.status !== "Cancelled" &&
           orderDate.getFullYear() === date.getFullYear() &&
           orderDate.getMonth() === date.getMonth() &&
           orderDate.getDate() === date.getDate()

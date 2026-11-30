@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Tech Store | Modern E-commerce",
     description: "Your one-stop shop for modern tech gadgets.",
-    url: "https://techstore.com",
+    url: "https://tech-store-eight-psi.vercel.app",
     siteName: "Tech Store",
     locale: "en_US",
     type: "website",

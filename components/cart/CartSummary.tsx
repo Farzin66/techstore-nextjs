@@ -23,10 +23,11 @@ const CartSummary = () => {
       <div className="space-y-5">
         <div className="flex items-center justify-between text-[15px]">
           <span className="text-gray-500 font-medium">Items</span>
-
           <span className="font-bold text-slate-900">{totalItems}</span>
-          <span className="text-gray-500 font-medium">Subtotal</span>
+        </div>
 
+        <div className="flex items-center justify-between text-[15px]">
+          <span className="text-gray-500 font-medium">Subtotal</span>
           <span className="font-bold text-slate-900">
             ৳{formatPrice(subtotal)}
           </span>
@@ -53,9 +54,13 @@ const CartSummary = () => {
       </div>
 
       <button
-        onClick={()=>{router.push(`/checkout`)}} 
+        onClick={() => {
+          router.push(`/checkout`);
+        }}
         type="button"
-        className="w-full mt-8 py-4 rounded-2xl bg-primary hover:bg-primary-dark transition-colors text-white font-black uppercase tracking-[2px] shadow-xl shadow-primary/20">
+        disabled={cart.length === 0}
+        className="w-full mt-8 py-4 rounded-2xl bg-primary hover:bg-primary-dark transition-colors text-white font-black uppercase tracking-[2px] shadow-xl shadow-primary/20 disabled:opacity-50 disabled:cursor-not-allowed"
+      >
         Checkout Now
       </button>
 

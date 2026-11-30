@@ -17,6 +17,7 @@ const EditProductPage = () => {
   const id = params.id as string;
 
   const [product, setProduct] = useState<Product | null>(null);
+  const [images, setImages] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -31,6 +32,19 @@ const EditProductPage = () => {
 
         const data = await response.json();
         setProduct(data);
+        setImages(
+          data.slug === "iphone-17-pro-max"
+            ? [
+                "/images/iphone-17-pro-max/iPhone-17-Pro-Max-1.webp",
+                "/images/iphone-17-pro-max/iPhone-17-Pro-Max-2.webp",
+                "/images/iphone-17-pro-max/iPhone-17-Pro-Max-preview.webp",
+              ]
+            : data.images?.length
+              ? data.images
+              : data.mainImage
+                ? [data.mainImage]
+                : [],
+        );
       } catch (error) {
         console.error("Fetch product error:", error);
       } finally {
@@ -47,20 +61,46 @@ const EditProductPage = () => {
     event.preventDefault();
 
     if (!product) return;
+    const formData = new FormData(event.currentTarget);
+
+    const price = Number(formData.get("specialPrice"));
+    const regularPrice = Number(formData.get("regularPrice"));
+    const stock = Number(formData.get("stock"));
+
+    if (
+      !String(formData.get("productName") || "").trim() ||
+      !String(formData.get("brand") || "").trim() ||
+      !String(formData.get("description") || "").trim() ||
+      !formData.get("category") ||
+      formData.get("specialPrice") === null ||
+      formData.get("regularPrice") === null ||
+      formData.get("stock") === null ||
+      String(formData.get("stock")).trim() === "" ||
+      !Number.isFinite(price) ||
+      !Number.isFinite(regularPrice) ||
+      !Number.isInteger(stock) ||
+      price <= 0 ||
+      regularPrice <= 0 ||
+      stock < 0 ||
+      price > regularPrice
+    ) {
+      alert("Please check all required fields and price values.");
+      return;
+    }
 
     try {
       setIsSaving(true);
-
-      const formData = new FormData(event.currentTarget);
 
       const updatedData = {
         name: formData.get("productName") as string,
         brand: formData.get("brand") as string,
         description: formData.get("description") as string,
         code: formData.get("model") as string,
-        price: Number(formData.get("specialPrice")),
-        regularPrice: Number(formData.get("regularPrice")),
-        stock: Number(formData.get("stock")),
+        images,
+        mainImage: images[0] || product.mainImage,
+        price,
+        regularPrice,
+        stock,
         category: formData.get("category") as string,
         keyFeatures: [
           {
@@ -113,9 +153,7 @@ const EditProductPage = () => {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#f7f9f8]">
         <div className="text-center">
-          <p className="mb-4 text-sm text-gray-500">
-            Product not found.
-          </p>
+          <p className="mb-4 text-sm text-gray-500">Product not found.</p>
 
           <Link
             href="/dashboard/products"
@@ -162,7 +200,11 @@ const EditProductPage = () => {
           <div className="grid gap-10 px-6 py-7 sm:px-10 sm:py-9 lg:grid-cols-2 lg:gap-x-12">
             <div className="space-y-9">
               <CoreDetails product={product} />
-              <VisualAssets product={product} />
+              <VisualAssets
+                product={product}
+                images={images}
+                setImages={setImages}
+              />
             </div>
 
             <div className="space-y-9">

@@ -21,7 +21,7 @@ export interface Order {
 export async function getOrders(): Promise<Order[]> {
   const cookieStore = await cookies();
 
-  const response = await fetch("http://localhost:3000/api/orders", {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/orders`, {
     cache: "no-store",
     headers: {
       Cookie: cookieStore.toString(),

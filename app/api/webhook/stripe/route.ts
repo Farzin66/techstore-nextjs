@@ -17,11 +17,16 @@ export async function POST(req: Request) {
 
     await connectDB();
     const settings = await Settings.findOne();
-    const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET || settings?.stripeWebhookSecret;
-    const stripeSecretKey = process.env.STRIPE_SECRET_KEY || settings?.stripeSecretKey;
+    const endpointSecret =
+      process.env.STRIPE_WEBHOOK_SECRET || settings?.stripeWebhookSecret;
+    const stripeSecretKey =
+      process.env.STRIPE_SECRET_KEY || settings?.stripeSecretKey;
 
     if (!stripeSecretKey) {
-        return NextResponse.json({ error: "Stripe not configured" }, { status: 500 });
+      return NextResponse.json(
+        { error: "Stripe not configured" },
+        { status: 500 },
+      );
     }
 
     const stripe = new Stripe(stripeSecretKey, {
@@ -31,16 +36,20 @@ export async function POST(req: Request) {
     let event: Stripe.Event;
 
     try {
-        if (endpointSecret) {
-            event = stripe.webhooks.constructEvent(body, sig, endpointSecret);
-        } else {
-            // If No webhook secret, only used for local testing if absolutely necessary, 
-            // but strongly recommended to use it.
-            event = JSON.parse(body);
-        }
+      if (!endpointSecret) {
+        return NextResponse.json(
+          { error: "Stripe webhook secret is not configured" },
+          { status: 500 },
+        );
+      }
+
+      event = stripe.webhooks.constructEvent(body, sig, endpointSecret);
     } catch (err: any) {
       console.error(`Webhook Error: ${err.message}`);
-      return NextResponse.json({ error: `Webhook Error: ${err.message}` }, { status: 400 });
+      return NextResponse.json(
+        { error: `Webhook Error: ${err.message}` },
+        { status: 400 },
+      );
     }
 
     // Handle the event

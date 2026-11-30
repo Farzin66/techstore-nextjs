@@ -28,7 +28,7 @@ const deploymentThemeStyles = {
 };
 
 
-const page = () => {
+const Page = () => {
     
   return (
     <div className="min-h-screen bg-white selection:bg-primary/20">
@@ -155,4 +155,4 @@ const page = () => {
   )
 }
 
-export default page
+export default Page;

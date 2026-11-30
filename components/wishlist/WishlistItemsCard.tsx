@@ -5,30 +5,34 @@ import { formatPrice } from "@/lib/formatPrice";
 import Image from "next/image";
 import Link from "next/link";
 import useWishlistStore from "@/app/stores/wishlist-store";
+import useCartStore from "@/app/stores/cart-store";
 
-interface WishlistItemCardProps{
+interface WishlistItemCardProps {
   product: Product;
 }
 
-
-const WishlistItemCard = ({product}: WishlistItemCardProps) => {
-
-  const removeFromWishlist = useWishlistStore((state)=> state.removeFromWishlist)
-
+const WishlistItemCard = ({ product }: WishlistItemCardProps) => {
+  const removeFromWishlist = useWishlistStore(
+    (state) => state.removeFromWishlist,
+  );
+  const addToCart = useCartStore((state) => state.addToCart);
 
   return (
     <div className="group relative bg-white rounded-lg border border-gray-50 overflow-hidden transition-all duration-300 flex flex-col h-full hover:shadow-lg">
       <div className="p-3 flex justify-between flex-grow">
         <div className="flex items-center gap-1">
-          <Star className="w-4 h-4 fill-current text-yellow-400"/>
+          <Star className="w-4 h-4 fill-current text-yellow-400" />
           <span className="text-sm font-semibold">{product.avgRating}</span>
         </div>
-        <button 
-          onClick={()=>{removeFromWishlist(product._id)}}
+        <button
+          aria-label={`Remove ${product.name} from wishlist`}
+          onClick={() => {
+            removeFromWishlist(product._id);
+          }}
           type="button"
-          className="w-10 h-10 rounded-full flex items-center justify-center transition-all bg-white/90 backdrop-blur-sm border border-gray-100 shadow-sm text-gray-300 hover:text-red-500">
-          <Heart 
-            className="w-4 h-4 text-red-500 fill-red-500"/>
+          className="w-10 h-10 rounded-full flex items-center justify-center transition-all bg-white/90 backdrop-blur-sm border border-gray-100 shadow-sm text-gray-300 hover:text-red-500"
+        >
+          <Heart className="w-4 h-4 text-red-500 fill-red-500" />
         </button>
       </div>
       <Link
@@ -49,8 +53,10 @@ const WishlistItemCard = ({product}: WishlistItemCardProps) => {
             <span className="text-[14px] text-primary font-bold uppercase tracking-wider">
               {product._id}
             </span>
-            <span className={`text-[14px] ${product.stock ? "text-primary" : "text-danger" } font-bold uppercase tracking-wider`}>
-              {product.stock ? "In Stock" : "Out of Stock"}
+            <span
+              className={`text-[14px] ${product.stock ? "text-primary" : "text-danger"} font-bold uppercase tracking-wider`}
+            >
+              {product.stock > 0 ? "In Stock" : "Out of Stock"}
             </span>
           </div>
           <Link
@@ -64,7 +70,13 @@ const WishlistItemCard = ({product}: WishlistItemCardProps) => {
           <span className="text-[18px] text-black">
             ৳{formatPrice(product.price)}
           </span>
-          <button className="p-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-all">
+          <button
+            type="button"
+            onClick={() => addToCart(product)}
+            disabled={product.stock <= 0}
+            aria-label={`Add ${product.name} to cart`}
+            className="p-2 bg-primary text-white rounded-lg hover:bg-primary-dark transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          >
             <ShoppingCart className="w-4 h-4" />
           </button>
         </div>

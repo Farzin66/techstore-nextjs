@@ -9,11 +9,14 @@ const page = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+    setError("");
+
     try {
       const response = await fetch("/api/auth/register", {
         method: "POST",
@@ -26,7 +29,7 @@ const page = () => {
       });
       const data = await response.json();
       if (!response.ok) {
-        console.log("Registration failed:", data.message);
+        setError(data.message || "Registration failed. Please try again.");
         return;
       }
 
@@ -34,6 +37,7 @@ const page = () => {
       router.push(`/verify-otp?email=${encodeURIComponent(data.email)}`);
     } catch (error) {
       console.error("Registration error:", error);
+      setError("Something went wrong. Please try again.");
     }
   };
 
@@ -98,7 +102,7 @@ const page = () => {
               <div className="relative group">
                 <Lock className="w-[20px] h-[20px] absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors" />
                 <input
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -107,12 +111,18 @@ const page = () => {
                 />
                 <button
                   type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
                   className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-primary transition-colors cursor-pointer"
                 >
                   <Eye className="w-[20px] h-[20px]" />
                 </button>
               </div>
             </div>
+            {error && (
+              <p className="text-sm text-red-500 font-medium" role="alert">
+                {error}
+              </p>
+            )}
             <button
               type="submit"
               className="w-full bg-slate-950 text-white py-5 rounded-2xl font-black text-base uppercase tracking-wider hover:bg-primary transition-all shadow-xl shadow-slate-900/10 hover:shadow-primary/20 disabled:opacity-50 flex items-center justify-center gap-3 mt-6 cursor-pointer"

@@ -99,7 +99,7 @@ const DashboardSidebar = () => {
       {/* Bottom Navigation */}
       <div className="p-5 border-t border-gray-100 space-y-1">
         <button
-          onClick={() => signOut()}
+          onClick={() => signOut({ callbackUrl: "/login" })}
           className="w-full flex items-center gap-3 px-3 py-3 rounded-xl text-red-500 hover:bg-red-50 font-medium text-base transition-colors"
         >
           <LogOut size={20} />

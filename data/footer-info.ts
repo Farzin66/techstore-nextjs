@@ -10,7 +10,7 @@ export const footerInfo: FooterInfo[] =[
     {
         id:2,
         icon: Mail,
-        content: "support@techstore.io",
+        content: "support@techstore.com",
     },
     {
         id:3,

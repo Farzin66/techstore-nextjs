@@ -35,6 +35,7 @@ const SystemCategoriesSection = ({
   const [isLoading, setIsLoading] = useState(true);
 
   const fetchCategories = async () => {
+    setIsLoading(true);
     try {
       const response = await fetch("/api/categories");
 

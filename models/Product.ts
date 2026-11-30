@@ -5,7 +5,7 @@ const ProductFeatureSchema = new Schema(
     title: { type: String, required: true },
     value: { type: String, required: true },
   },
-  { _id: false }
+  { _id: false },
 );
 
 const ReviewSchema = new Schema(
@@ -17,7 +17,7 @@ const ReviewSchema = new Schema(
     comment: { type: String, required: true },
     createdAt: { type: Date, default: Date.now },
   },
-  { _id: false }
+  { _id: false },
 );
 
 const ProductSchema = new Schema(
@@ -41,8 +41,8 @@ const ProductSchema = new Schema(
 
     stock: { type: Number, default: 0 },
 
-    avgRating: { type: Number, default: 0 },
-    numReviews: { type: Number, default: 0 },
+    avgRating: { type: Number, default: 0, min: 0, max: 5 },
+    numReviews: { type: Number, default: 0, min: 0 },
 
     mainImage: { type: String, required: true },
     images: {
@@ -67,7 +67,7 @@ const ProductSchema = new Schema(
   },
   {
     timestamps: true,
-  }
+  },
 );
 
 const Product = models.Product || model("Product", ProductSchema);

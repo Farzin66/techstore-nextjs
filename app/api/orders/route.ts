@@ -9,6 +9,9 @@ export async function POST(req: Request) {
     await connectDB();
 
     const session = await getServerSession(authOptions);
+    if (!session?.user?.id) {
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    }
     const body = await req.json();
 
     const { items, totalPrice, shippingInfo, paymentMethod, paymentStatus } =
@@ -39,7 +42,7 @@ export async function POST(req: Request) {
         paymentMethod === "cod" || !paymentMethod
           ? "Pending"
           : "Awaiting Payment",
-      user: session?.user?.id || null,
+      user: session.user.id,
     });
 
     return NextResponse.json(order, { status: 201 });

@@ -144,8 +144,10 @@ const AddCategoryForm = ({
           </label>
 
           <input
+            type="text"
             value={name}
             onChange={(event) => setName(event.target.value)}
+            placeholder="Enter category name"
             className="w-full rounded-2xl border border-gray-100 bg-gray-50 px-6 py-4 text-sm font-bold text-[#1E293B] outline-none transition-all placeholder:text-gray-400 focus:border-primary focus:ring-4 focus:ring-primary/10"
           />
         </div>
@@ -175,10 +177,6 @@ const AddCategoryForm = ({
             <label className="text-sm text-gray-500">
               VISUAL ICON
             </label>
-
-            <span className="cursor-pointer text-xs text-primary">
-              Upload File
-            </span>
           </div>
 
           <div className="grid grid-cols-4 gap-3">

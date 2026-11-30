@@ -22,10 +22,11 @@ const DashboardOverviewPage = async () => {
     1,
     100,
   );
-  const totalRevenue = orders.reduce(
-    (total, order) => total + order.totalPrice,
-    0,
-  );
+  const totalRevenue = orders
+    .filter(
+      (order) => order.paymentStatus === "Paid" && order.status !== "Cancelled",
+    )
+    .reduce((total, order) => total + order.totalPrice, 0);
   return (
     <div className="mb-10">
       <OverviewHeader />

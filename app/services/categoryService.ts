@@ -1,3 +1,5 @@
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
 export interface CategoryResponse {
   _id: string;
   name: string;
@@ -8,9 +10,9 @@ export interface CategoryResponse {
 }
 
 export async function getCategories(): Promise<CategoryResponse[]> {
-  const response = await fetch("http://localhost:3000/api/categories", {
-    cache: "no-store",
-  });
+const response = await fetch(`${API_URL}/api/categories`, {
+  cache: "no-store",
+});
 
   if (!response.ok) {
     throw new Error(

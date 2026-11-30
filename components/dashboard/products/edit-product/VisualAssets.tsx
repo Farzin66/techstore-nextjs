@@ -6,16 +6,11 @@ import { Product } from "@/types/products/products";
 
 interface VisualAssetsProps {
   product: Product;
+  images: string[];
+  setImages: (images: string[]) => void;
 }
 
-const VisualAssets = ({ product }: VisualAssetsProps) => {
-  const images =
-    product.images?.length > 0
-      ? product.images
-      : product.mainImage
-        ? [product.mainImage]
-        : [];
-
+const VisualAssets = ({ product, images, setImages }: VisualAssetsProps) => {
   return (
     <section>
       <div className="mb-5 flex items-center justify-between">
@@ -29,9 +24,7 @@ const VisualAssets = ({ product }: VisualAssetsProps) => {
           </h2>
         </div>
 
-        <span className="text-[10px] text-gray-400">
-          {images.length}/3
-        </span>
+        <span className="text-[10px] text-gray-400">{images.length}/3</span>
       </div>
 
       <div className="flex flex-wrap gap-3">
@@ -44,12 +37,14 @@ const VisualAssets = ({ product }: VisualAssetsProps) => {
               src={image}
               alt={product.name}
               fill
+              sizes="96px"
               className="object-cover"
             />
 
             <button
               type="button"
               aria-label="Remove product image"
+              onClick={() => setImages(images.filter((_, i) => i !== index))}
               className="absolute right-1.5 top-1.5 rounded-full bg-white/90 p-1 text-gray-500 opacity-0 shadow-sm transition group-hover:opacity-100 hover:text-red-500"
             >
               <Trash2 size={12} />

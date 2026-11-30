@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -12,6 +13,8 @@ import {
   ShoppingCart,
   User,
   LogOut,
+  Menu,
+  X,
 } from "lucide-react";
 import Logo from "./Logo";
 import useWishlistStore from "@/app/stores/wishlist-store";
@@ -52,7 +55,12 @@ const Navbar = () => {
     searchParams.get("search") || "",
   );
 
+  useEffect(() => {
+    setSearchTerm(searchParams.get("search") || "");
+  }, [searchParams]);
+
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const userMenuRef = useRef<HTMLDivElement>(null);
 
@@ -91,6 +99,10 @@ const Navbar = () => {
   };
 
   const userRole = session?.user?.role || "user";
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-gray-100 bg-white/80 backdrop-blur-xl transition-all duration-300">
@@ -144,6 +156,25 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-1 sm:gap-2">
+            {/* Mobile Menu Toggle */}
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              aria-label={
+                isMobileMenuOpen
+                  ? "Close navigation menu"
+                  : "Open navigation menu"
+              }
+              aria-expanded={isMobileMenuOpen}
+              className="rounded-xl p-2 text-gray-500 transition-colors hover:bg-gray-50 lg:hidden"
+            >
+              {isMobileMenuOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
+            </button>
+
             {/* Wishlist */}
             <Link
               href="/wishlist"
@@ -250,7 +281,10 @@ const Navbar = () => {
                       {/* Logout */}
                       <button
                         type="button"
-                        onClick={() => signOut()}
+                        onClick={() => {
+                          setIsUserMenuOpen(false);
+                          signOut();
+                        }}
                         className="flex w-full items-center gap-4 rounded-2xl px-3 py-3.5 text-sm font-bold text-red-400 transition-colors hover:bg-red-50 hover:text-red-500"
                       >
                         <LogOut className="h-5 w-5" />
@@ -275,6 +309,64 @@ const Navbar = () => {
           </div>
         </div>
       </div>
+
+      {/* Mobile Navigation */}
+      {isMobileMenuOpen && (
+        <nav className="border-t border-gray-100 bg-white lg:hidden">
+          <div className="container-custom flex flex-col gap-1 px-4 py-3">
+            <Link
+              href="/"
+              onClick={closeMobileMenu}
+              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-50 hover:text-primary"
+            >
+              <Home className="h-5 w-5" />
+              Home
+            </Link>
+
+            <Link
+              href="/products"
+              onClick={closeMobileMenu}
+              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-50 hover:text-primary"
+            >
+              <LayoutGrid className="h-5 w-5" />
+              Collection
+            </Link>
+
+            <Link
+              href="/products?sort=newest"
+              onClick={closeMobileMenu}
+              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-50 hover:text-primary"
+            >
+              <Zap className="h-5 w-5" />
+              New Arrivals
+            </Link>
+
+            <Link
+              href="/support"
+              onClick={closeMobileMenu}
+              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-50 hover:text-primary"
+            >
+              <LifeBuoy className="h-5 w-5" />
+              Support
+            </Link>
+
+            <Link
+              href="/wishlist"
+              onClick={closeMobileMenu}
+              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-50 hover:text-primary"
+            >
+              <Heart className="h-5 w-5" />
+              Wishlist
+
+              {wishlistCount > 0 && (
+                <span className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white">
+                  {wishlistCount}
+                </span>
+              )}
+            </Link>
+          </div>
+        </nav>
+      )}
     </header>
   );
 };

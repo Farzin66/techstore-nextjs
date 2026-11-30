@@ -22,6 +22,7 @@ const ShippingDetails = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
+  const clearCart = useCartStore((state) => state.clearCart);
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
@@ -48,7 +49,12 @@ const ShippingDetails = () => {
     event.preventDefault();
 
     if (isSubmitting) return;
-
+    if (cart.length === 0) {
+      setErrors({
+        form: "Your cart is empty. Please add products before checkout.",
+      });
+      return;
+    }
     const result = checkoutSchema.safeParse(formData);
 
     if (!result.success) {
@@ -79,7 +85,7 @@ const ShippingDetails = () => {
 
       const totalPrice = cart.reduce(
         (total, item) => total + item.product.price * item.quantity,
-        0
+        0,
       );
 
       const orderData = {
@@ -111,7 +117,7 @@ const ShippingDetails = () => {
       if (!response.ok) {
         throw new Error(data.message || "Failed to create order");
       }
-
+      clearCart();
       router.push(`/checkout/success?orderId=${data._id}`);
     } catch (error) {
       console.error("Order creation failed:", error);
@@ -132,9 +138,7 @@ const ShippingDetails = () => {
           <Truck className="h-6 w-6" />
         </div>
 
-        <h3 className="text-xl font-bold text-slate-900">
-          Shipping Details
-        </h3>
+        <h3 className="text-xl font-bold text-slate-900">Shipping Details</h3>
       </div>
 
       {/* Form */}
@@ -180,9 +184,7 @@ const ShippingDetails = () => {
           />
 
           {errors.phone && (
-            <p className="text-xs font-medium text-red-500">
-              {errors.phone}
-            </p>
+            <p className="text-xs font-medium text-red-500">{errors.phone}</p>
           )}
         </div>
 
@@ -202,9 +204,7 @@ const ShippingDetails = () => {
           />
 
           {errors.city && (
-            <p className="text-xs font-medium text-red-500">
-              {errors.city}
-            </p>
+            <p className="text-xs font-medium text-red-500">{errors.city}</p>
           )}
         </div>
 
@@ -224,9 +224,7 @@ const ShippingDetails = () => {
           />
 
           {errors.area && (
-            <p className="text-xs font-medium text-red-500">
-              {errors.area}
-            </p>
+            <p className="text-xs font-medium text-red-500">{errors.area}</p>
           )}
         </div>
 
@@ -246,9 +244,7 @@ const ShippingDetails = () => {
           />
 
           {errors.address && (
-            <p className="text-xs font-medium text-red-500">
-              {errors.address}
-            </p>
+            <p className="text-xs font-medium text-red-500">{errors.address}</p>
           )}
         </div>
 
@@ -308,9 +304,7 @@ const ShippingDetails = () => {
               <CreditCard className="h-6 w-6" />
             </div>
 
-            <h3 className="text-xl font-bold text-slate-900">
-              Payment Method
-            </h3>
+            <h3 className="text-xl font-bold text-slate-900">Payment Method</h3>
           </div>
 
           <label className="flex cursor-pointer items-center gap-4 rounded-2xl border-2 border-primary/30 bg-white px-5 py-3">
@@ -356,4 +350,3 @@ const ShippingDetails = () => {
 };
 
 export default ShippingDetails;
-

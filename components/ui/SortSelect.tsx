@@ -13,12 +13,14 @@ const SortSelect = () => {
     const sortValue = event.target.value;
     const params = new URLSearchParams(searchParams);
     params.set("sort", sortValue);
+    params.delete("page");
     router.replace(`/products?${params.toString()}`);
   }
 
   return (
     <select
       onChange={sortSelectChangeHandler}
+      aria-label="Sort products"
       value={sort}
       className="bg-transparent border-none focus:ring-0 text-sm font-black text-foreground cursor-pointer"
     >

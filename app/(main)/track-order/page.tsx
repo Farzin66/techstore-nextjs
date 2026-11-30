@@ -2,7 +2,7 @@
 import { PackageSearch } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
-const page = () => {
+const Page = () => {
 const router = useRouter();
 
   return (
@@ -17,6 +17,7 @@ const router = useRouter();
 
         <div className='mt-20'>
           <button 
+            type="button"
             onClick={() => router.push('/products')}
             className="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3.5 rounded-xl transition-all"
           >
@@ -28,4 +29,4 @@ const router = useRouter();
   );
 }
 
-export default page
+export default Page;

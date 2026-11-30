@@ -3,7 +3,7 @@ import ShippingDetails from "@/components/checkout/ShippingDetails";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
-const page = () => {
+const Page = () => {
   return (
     <main className="min-h-screen bg-[#F8FAFC] py-10 sm:py-12">
       <div className="container-custom">
@@ -42,4 +42,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;

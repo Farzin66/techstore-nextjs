@@ -1,5 +1,4 @@
 import { Sparkles } from "lucide-react";
-import React from "react";
 
 const LiveChatCard = () => {
   return (

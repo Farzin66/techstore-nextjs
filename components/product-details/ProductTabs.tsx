@@ -12,16 +12,19 @@ interface ProductTabProps {
 
 const ProductTabs = ({product}: ProductTabProps) => {
   const [activeTab, setActiveTab] = useState("description");
-  const baseClass = "relative py-4 px-6 text-xs font-bold transition-all whitespace-nowrap flex items-center gap-2 group rounded-t-lg"
+  const baseClass =
+  "relative py-4 px-3 md:px-6 text-xs font-bold transition-all whitespace-nowrap flex items-center gap-2 group rounded-t-lg";
   const activeClass = "text-white bg-[#ef4444] shadow-md";
   const regularClass = "text-gray-500 hover:text-primary bg-gray-50/50  mx-0.5 border-t border-x border-transparent hover:border-gray-100";
   const getTabClass = (tab: string) =>
     `${baseClass} ${activeTab === tab ? activeClass : regularClass}`;
 
   return (
-    <div className="mt-12 overflow-hidden">
+    <div id="specs" className="mt-12 overflow-hidden">
       <div className="flex justify-start md:justify-center border-b border-gray-100 mb-8 overflow-x-auto no-scrollbar pt-4">
         <button
+          type="button"
+          aria-pressed={activeTab === "specification"}
           onClick={() => setActiveTab("specification")}
           className={getTabClass("specification")}
         >
@@ -29,6 +32,8 @@ const ProductTabs = ({product}: ProductTabProps) => {
           Specification
         </button>
         <button
+          type="button"
+          aria-pressed={activeTab === "description"}
           onClick={() => setActiveTab("description")}
           className={getTabClass("description")}
         >
@@ -36,6 +41,8 @@ const ProductTabs = ({product}: ProductTabProps) => {
           Description
         </button>
         <button
+          type="button"
+          aria-pressed={activeTab === "reviews"}
           onClick={() => setActiveTab("reviews")}
           className={getTabClass("reviews")}
         >

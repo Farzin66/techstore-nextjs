@@ -15,8 +15,8 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
     },
     {
       label: "Stock:",
-      value: product.stock ? "In Stock" : "Out of Stock",
-      valueClassName: product.stock ? "text-primary" : "text-danger",
+      value: product.stock > 0 ? "In Stock" : "Out of Stock",
+      valueClassName: product.stock > 0 ? "text-primary" : "text-danger",
     },
     {
       label: "Code:",
@@ -52,7 +52,7 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
 
       {/* Key Features */}
 
-      <ProductKeyFeatures keyFeatures={product.keyFeatures}/>
+      <ProductKeyFeatures keyFeatures={product.keyFeatures} />
 
       {/* Price - Buy Now - Add to Cart */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6">
@@ -78,7 +78,6 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
       </div>
 
       <ProductActions product={product} />
-
     </div>
   );
 };

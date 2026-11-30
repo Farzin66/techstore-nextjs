@@ -38,11 +38,17 @@ const listButtonClass =
           </div>
           <div className="flex items-center gap-3">
             <button
+              type="button"
+              aria-label="Grid view"
+              aria-pressed={view !== "list"}
               onClick={() => productsViewHandler("grid")} 
               className={gridButtonClass}>
               <LayoutGrid className="w-5 h-5" />
             </button>
             <button 
+              type="button"
+              aria-label="List view"
+              aria-pressed={view === "list"}
               onClick={() => productsViewHandler("list")}
               className={listButtonClass}>
               <List className="w-5 h-5" />

@@ -22,15 +22,15 @@ const ProductCard = ({ product, view }: ProductCardProps) => {
 
   const imageWrapperClass = isGrid
     ? "relative flex aspect-[5/4] items-center justify-center overflow-hidden border-b border-gray-50 bg-white"
-    : "relative flex aspect-[5/4] w-64 min-w-64 items-center justify-center overflow-hidden border-r border-gray-50 bg-white";
+    : "relative flex aspect-square w-28 min-w-28 sm:aspect-[5/4] sm:w-64 sm:min-w-64 items-center justify-center overflow-hidden border-r border-gray-50 bg-white";
 
   const contentClass = isGrid
     ? "flex flex-grow flex-col p-3"
-    : "flex flex-1 flex-col justify-between p-6";
+    : "flex min-w-0 flex-1 flex-col justify-between p-3 pt-14 sm:p-6";
 
   const titleClass = isGrid
     ? "mb-2 h-8 line-clamp-2 text-[13px] font-bold leading-tight text-slate-800 transition-colors group-hover:text-primary"
-    : "mb-3 text-xl font-bold text-slate-800 transition-colors group-hover:text-primary";
+    : "mb-3 min-w-0 break-words text-base font-bold text-slate-800 transition-colors group-hover:text-primary sm:text-xl";
 
   const priceSectionClass = isGrid
     ? "mt-auto flex items-center justify-between pt-2"
@@ -57,6 +57,7 @@ const ProductCard = ({ product, view }: ProductCardProps) => {
       <div className="absolute right-2 top-2 z-20">
         <button
           type="button"
+          aria-label={isInWishlist ? "Remove from wishlist" : "Add to wishlist"}
           onClick={() => toggleWishlist(product)}
           className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-100 bg-white/90 text-gray-300 shadow-sm backdrop-blur-sm transition-all hover:text-red-500"
         >
@@ -79,7 +80,7 @@ const ProductCard = ({ product, view }: ProductCardProps) => {
       </Link>
 
       <div className={contentClass}>
-        <div className="mb-1.5 flex items-center justify-between">
+        <div className="mb-1.5 flex min-w-0 items-center justify-between gap-2">
           <span className="text-[9px] font-bold uppercase tracking-wider text-gray-400">
             {product.name}
           </span>
@@ -110,8 +111,10 @@ const ProductCard = ({ product, view }: ProductCardProps) => {
 
           <button
             type="button"
+            disabled={product.stock <= 0}
+            aria-label={`Add ${product.name} to cart`}
             onClick={() => addToCart(product)}
-            className={buttonClass}
+            className={`${buttonClass} disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-gray-100 disabled:hover:text-gray-600`}
           >
             <ShoppingCart className="h-4 w-4" />
           </button>

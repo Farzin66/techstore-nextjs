@@ -32,6 +32,7 @@ const Pagination = ({ currentPage, totalPages }: PaginationProps) => {
     (_, index) => index + 1
   );
 
+  if (totalPages <= 1) return null;
   return (
     <div className="flex items-center justify-center gap-2 mt-16">
       <button
@@ -54,6 +55,7 @@ const Pagination = ({ currentPage, totalPages }: PaginationProps) => {
               key={page}
               onClick={() => changePage(page)}
               className={pageButtonClass}
+              aria-current={page === currentPage ? "page" : undefined}
             >
               {page}
             </button>

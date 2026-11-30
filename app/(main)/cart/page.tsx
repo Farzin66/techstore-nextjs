@@ -2,7 +2,7 @@ import CartItems from "@/components/cart/CartItems";
 import CartSummary from "@/components/cart/CartSummary";
 import { Zap } from "lucide-react";
 
-const page = () => {
+const Page = () => {
   return (
     <main className="min-h-screen bg-[#F8FAFC] py-16">
       <div className="container-custom">
@@ -36,4 +36,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;

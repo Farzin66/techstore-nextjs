@@ -3,29 +3,46 @@ import Stripe from "stripe";
 import connectDB from "@/lib/db";
 import Order from "@/models/Order";
 import Settings from "@/models/Settings";
+import { getServerSession } from "next-auth/next";
+import { authOptions } from "@/lib/auth";
 
 export async function POST(req: Request) {
   try {
+    const session = await getServerSession(authOptions);
+
+    if (!session?.user?.id) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     const { orderId } = await req.json();
 
     if (!orderId) {
-      return NextResponse.json({ error: "Order ID is required" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Order ID is required" },
+        { status: 400 },
+      );
     }
 
     await connectDB();
-    
+
     // Fetch order details
-    const order = await Order.findById(orderId);
+    const order = await Order.findOne({
+      _id: orderId,
+      user: session.user.id,
+    });
     if (!order) {
       return NextResponse.json({ error: "Order not found" }, { status: 404 });
     }
 
     // Fetch Stripe settings and fallback to .env
     const settings = await Settings.findOne();
-    const stripeSecretKey = process.env.STRIPE_SECRET_KEY || settings?.stripeSecretKey;
+    const stripeSecretKey =
+      process.env.STRIPE_SECRET_KEY || settings?.stripeSecretKey;
 
     if (!stripeSecretKey) {
-        return NextResponse.json({ error: "Stripe Secret Key is not configured" }, { status: 500 });
+      return NextResponse.json(
+        { error: "Stripe Secret Key is not configured" },
+        { status: 500 },
+      );
     }
 
     const stripe = new Stripe(stripeSecretKey, {

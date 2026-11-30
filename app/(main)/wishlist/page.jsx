@@ -6,7 +6,7 @@ import EmptyWishlist from "@/components/wishlist/EmptyWishlist";
 import WishlistItems from "@/components/wishlist/WishlistItems";
 import useWishlistStore from "@/app/stores/wishlist-store";
 
-const page = () => {
+const Page = () => {
   const wishlist = useWishlistStore((state) => state.wishlist);
   const clearWishlist = useWishlistStore((state)=> state.clearWishlist);
   const isEmpty = wishlist.length === 0;
@@ -17,7 +17,7 @@ const page = () => {
         {/* Wishlist Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-16">
           <div className="flex items-center gap-4">
-            <Link href="/products" className="p-3 bg-white rounded-2xl shadow-sm border border-gray-100 hover:bg-gray-50 transition-all text-gray-500" >
+            <Link href="/products" aria-label="Back to products" className="p-3 bg-white rounded-2xl shadow-sm border border-gray-100 hover:bg-gray-50 transition-all text-gray-500" >
               <ArrowLeft className="w-[20px] h-[20px]" />
             </Link>
             <div>
@@ -47,4 +47,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;

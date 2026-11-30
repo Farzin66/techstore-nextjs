@@ -1,4 +1,5 @@
 import { categories } from "@/data/categories";
+import Link from "next/link";
 
 const FeaturedCategories = () => {
   return (
@@ -7,10 +8,11 @@ const FeaturedCategories = () => {
         Featured Categories
       </h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-4">
-        {categories.map(({ name, icon: Icon, id }) => {
+        {categories.map(({ name, icon: Icon, id, slug }) => {
           return (
-            <button
+            <Link
               key={id}
+              href={slug === "all" ? "/products" : `/products?category=${slug}`}
               className="group p-4 rounded-lg transition-all border flex flex-col items-center gap-3 bg-white text-gray-400 border-gray-100 hover:border-primary/50 hover:shadow-sm"
             >
               <div className="w-14 h-14 rounded-full flex items-center justify-center transition-colors overflow-hidden bg-gray-50 text-gray-500 group-hover:text-primary">
@@ -19,7 +21,7 @@ const FeaturedCategories = () => {
               <span className="text-xs font-bold text-slate-700 text-center">
                 {name}
               </span>
-            </button>
+            </Link>
           );
         })}
       </div>

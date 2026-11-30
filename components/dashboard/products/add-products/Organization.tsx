@@ -3,6 +3,8 @@
 import React from "react";
 import { Tag } from "lucide-react";
 import { CategoryResponse } from "@/app/services/categoryService";
+import { ProductFormData } from "@/types/dashboard/productForm";
+
 
 interface OrganizationProps {
   categories: CategoryResponse[];
@@ -11,7 +13,7 @@ interface OrganizationProps {
     regularPrice: string;
     category: string;
   };
-  onChange: React.Dispatch<React.SetStateAction<any>>;
+  onChange: React.Dispatch<React.SetStateAction<ProductFormData>>;
 }
 
 const Organization: React.FC<OrganizationProps> = ({
@@ -45,7 +47,7 @@ const Organization: React.FC<OrganizationProps> = ({
               id="special-price"
               value={formData.price}
               onChange={(e) =>
-                onChange((prev: any) => ({
+                onChange((prev) => ({
                   ...prev,
                   price: e.target.value,
                 }))
@@ -74,7 +76,7 @@ const Organization: React.FC<OrganizationProps> = ({
               id="regular-price"
               value={formData.regularPrice}
               onChange={(e) =>
-                onChange((prev: any) => ({
+                onChange((prev) => ({
                   ...prev,
                   regularPrice: e.target.value,
                 }))
@@ -99,7 +101,7 @@ const Organization: React.FC<OrganizationProps> = ({
             id="category"
             value={formData.category}
             onChange={(e) =>
-              onChange((prev: any) => ({
+              onChange((prev) => ({
                 ...prev,
                 category: e.target.value,
               }))

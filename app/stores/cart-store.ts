@@ -5,20 +5,25 @@ import { persist } from "zustand/middleware";
 
 interface CartState {
   cart: CartItem[];
-  addToCart: (product: Product) => void;
+  addToCart: (product: Product, quantity?: number) => void;
   removeFromCart: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
+  clearCart: () => void;
 }
 
 const useCartStore = create<CartState>()(
   persist(
     (set) => ({
       cart: [],
-
-      addToCart: (product) =>
+      clearCart: () => set({ cart: [] }),
+      addToCart: (product, quantity = 1) =>
         set((state) => {
+          if (product.stock <= 0 || quantity <= 0) {
+            return state;
+          }
+
           const existingItem = state.cart.find(
-            (item) => item.product._id === product._id
+            (item) => item.product._id === product._id,
           );
 
           if (existingItem) {
@@ -27,9 +32,12 @@ const useCartStore = create<CartState>()(
                 item.product._id === product._id
                   ? {
                       ...item,
-                      quantity: item.quantity + 1,
+                      quantity: Math.min(
+                        item.quantity + quantity,
+                        product.stock,
+                      ),
                     }
-                  : item
+                  : item,
               ),
             };
           }
@@ -39,7 +47,7 @@ const useCartStore = create<CartState>()(
               ...state.cart,
               {
                 product,
-                quantity: 1,
+                quantity: Math.min(quantity, product.stock),
               },
             ],
           };
@@ -47,32 +55,37 @@ const useCartStore = create<CartState>()(
 
       removeFromCart: (id) =>
         set((state) => ({
-          cart: state.cart.filter(
-            (item) => item.product._id !== id
-          ),
+          cart: state.cart.filter((item) => item.product._id !== id),
         })),
 
       updateQuantity: (id, quantity) =>
         set((state) => ({
-          cart: state.cart.map((item) =>
-            item.product._id === id
-              ? { ...item, quantity }
-              : item
-          ),
+          cart: state.cart.flatMap((item) => {
+            if (item.product._id !== id) return [item];
+
+            if (item.product.stock <= 0) return [];
+
+            return [
+              {
+                ...item,
+                quantity: Math.max(1, Math.min(quantity, item.product.stock)),
+              },
+            ];
+          }),
         })),
     }),
     {
       name: "cart-storage",
 
       version: 1,
-      
+
       migrate: () => {
         return {
           cart: [],
         };
       },
-    }
-  )
+    },
+  ),
 );
 
 export default useCartStore;

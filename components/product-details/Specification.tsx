@@ -5,25 +5,6 @@ interface SpecificationProps {
   product: Product;
 }
 
-const keyFeatures = [
-  {
-    title: "Performance",
-    value: "High-performance flagship experience",
-  },
-  {
-    title: "Build",
-    value: "Professional build with durable materials",
-  },
-  {
-    title: "Innovation",
-    value: "Advanced technology for daily lifestyle",
-  },
-  {
-    title: "Authenticity",
-    value: "Authentic component verification",
-  },
-];
-
 const Specification = ({ product }: SpecificationProps) => {
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-0">
@@ -40,16 +21,19 @@ const Specification = ({ product }: SpecificationProps) => {
               </h3>
             </div>
             <div className="divide-y divide-gray-100 bg-white">
-              {keyFeatures.map((item)=> (
-                  <div key={item.title} className="flex flex-col sm:flex-row hover:bg-gray-50 transition-colors">
-                    <div className="px-5 sm:px-8 py-3 sm:py-5 font-bold text-gray-500 text-[10px] sm:text-xs sm:w-1/3 bg-gray-50/40 uppercase tracking-tight sm:tracking-normal">
-                      {item.title}
-                    </div>
-                    <div className="px-5 sm:px-8 py-3 sm:py-5 text-slate-800 font-bold sm:font-medium text-[11px] sm:text-xs border-t border-gray-50 sm:border-0">
-                      {item.value}
-                    </div>
+              {product.keyFeatures.map((item) => (
+                <div
+                  key={item.title}
+                  className="flex flex-col sm:flex-row hover:bg-gray-50 transition-colors"
+                >
+                  <div className="px-5 sm:px-8 py-3 sm:py-5 font-bold text-gray-500 text-[10px] sm:text-xs sm:w-1/3 bg-gray-50/40 uppercase tracking-tight sm:tracking-normal">
+                    {item.title}
                   </div>
-                ))}
+                  <div className="px-5 sm:px-8 py-3 sm:py-5 text-slate-800 font-bold sm:font-medium text-[11px] sm:text-xs border-t border-gray-50 sm:border-0">
+                    {item.value}
+                  </div>
+                </div>
+              ))}
             </div>
             <div className="bg-[#f0fdf4] border-t border-b border-gray-100 px-5 sm:px-8 py-4 mt-6">
               <h3 className="font-bold text-primary uppercase tracking-wider italic text-xs sm:text-sm flex items-center gap-2">

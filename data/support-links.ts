@@ -9,7 +9,7 @@ export const supportLinks: FooterLink[] = [
   {
     id: 2,
     label: "Order Tracking",
-    href: "/support",
+    href: "/track-order",
   },
   {
     id: 3,

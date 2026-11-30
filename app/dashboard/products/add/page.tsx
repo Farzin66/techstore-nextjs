@@ -6,7 +6,10 @@ import Organization from "@/components/dashboard/products/add-products/Organizat
 import Specifications from "@/components/dashboard/products/add-products/Specifications";
 import Stock from "@/components/dashboard/products/add-products/Stock";
 import ProductInfo from "@/components/dashboard/products/add-products/ProductInfo";
-import { getCategories, CategoryResponse } from "@/app/services/categoryService";
+import {
+  getCategories,
+  CategoryResponse,
+} from "@/app/services/categoryService";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -35,14 +38,42 @@ const AddProductPage = () => {
 
   useEffect(() => {
     const fetchCategories = async () => {
-      const data = await getCategories();
-      setCategories(data);
+      try {
+        const data = await getCategories();
+        setCategories(data);
+      } catch (error) {
+        console.error("Failed to fetch categories:", error);
+      }
     };
 
     fetchCategories();
   }, []);
 
   const handleSubmit = async () => {
+    const price = Number(formData.price);
+    const regularPrice = Number(formData.regularPrice);
+    const stock = Number(formData.stock);
+
+    if (
+      !formData.name.trim() ||
+      !formData.brand.trim() ||
+      !formData.description.trim() ||
+      !formData.category ||
+      formData.images.length === 0 ||
+      formData.price.trim() === "" ||
+      formData.regularPrice.trim() === "" ||
+      formData.stock.trim() === "" ||
+      !Number.isFinite(price) ||
+      !Number.isFinite(regularPrice) ||
+      !Number.isInteger(stock) ||
+      price <= 0 ||
+      regularPrice <= 0 ||
+      stock < 0 ||
+      price > regularPrice
+    ) {
+      alert("Please check all required fields and price values.");
+      return;
+    }
     try {
       setIsLoading(true);
 
@@ -53,9 +84,9 @@ const AddProductPage = () => {
         },
         body: JSON.stringify({
           ...formData,
-          price: Number(formData.price),
-          regularPrice: Number(formData.regularPrice),
-          stock: Number(formData.stock),
+          price,
+          regularPrice,
+          stock,
         }),
       });
 
@@ -64,8 +95,6 @@ const AddProductPage = () => {
       if (!response.ok) {
         throw new Error(data.error || "Failed to create product");
       }
-
-
 
       router.push("/dashboard/products");
     } catch (error) {

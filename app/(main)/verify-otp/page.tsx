@@ -8,11 +8,14 @@ const VerifyOtpPage = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const email = searchParams.get("email");
+  const [error, setError] = useState("");
+  const [resendMessage, setResendMessage] = useState("");
 
   const [otp, setOtp] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError("");
 
     try {
       const response = await fetch("/api/auth/verify-otp", {
@@ -29,7 +32,7 @@ const VerifyOtpPage = () => {
       const data = await response.json();
 
       if (!response.ok) {
-        console.log("Verification failed:", data.message);
+        setError(data.message || "Email verification failed.");
         return;
       }
 
@@ -37,10 +40,13 @@ const VerifyOtpPage = () => {
       router.push("/login");
     } catch (error) {
       console.error("Verification error:", error);
+      setError("Something went wrong. Please try again.");
     }
   };
 
   const handleResendOtp = async () => {
+    setResendMessage("");
+    setError("");
     try {
       const response = await fetch("/api/auth/resend-otp", {
         method: "POST",
@@ -55,13 +61,17 @@ const VerifyOtpPage = () => {
       const data = await response.json();
 
       if (!response.ok) {
-        console.log("Resend failed:", data.message);
+        setResendMessage(data.message || "Failed to resend verification code.");
         return;
       }
 
+      setResendMessage(
+        data.message || "A new verification code has been sent.",
+      );
+
       console.log("Resend successful:", data.message);
-    } catch (error) {
-      console.error("Resend error:", error);
+    } catch {
+      setResendMessage("Something went wrong. Please try again.");
     }
   };
 
@@ -86,15 +96,21 @@ const VerifyOtpPage = () => {
             <input
               type="text"
               inputMode="numeric"
-              pattern="[0-9]*"
+              pattern="[0-9]{6}"
               placeholder="Enter your 6-digit code"
               required
+              minLength={6}
               maxLength={6}
               onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
               value={otp}
               className="w-[80%] max-w-md mx-auto h-14 sm:h-16 text-center text-2xl font-black bg-slate-50 border-2 border-transparent rounded-2xl focus:bg-white focus:border-primary/20 focus:ring-4 focus:ring-primary/5 transition-all text-slate-900"
             />
           </div>
+          {error && (
+            <p className="text-sm text-red-500 font-medium" role="alert">
+              {error}
+            </p>
+          )}
           <button
             className="w-full bg-slate-950 text-white py-5 rounded-2xl font-black text-base uppercase tracking-wider hover:bg-primary transition-all shadow-xl shadow-slate-900/10 hover:shadow-primary/20 disabled:opacity-50 flex items-center justify-center gap-3"
             type="submit"
@@ -115,6 +131,11 @@ const VerifyOtpPage = () => {
             <Mail className="w-4 h-4 group-hover:scale-110 transition-transform" />
             Resend New Code
           </button>
+          {resendMessage && (
+            <p className="mt-3 text-sm text-slate-500" role="status">
+              {resendMessage}
+            </p>
+          )}
         </div>
       </div>
     </div>

@@ -5,6 +5,9 @@ import Product from "@/models/Product";
 
 export async function GET() {
   try {
+    if (process.env.NODE_ENV !== "development") {
+      return new NextResponse(null, { status: 404 });
+    }
     await connectDB();
 
     // پاک کردن اطلاعات قبلی
@@ -718,8 +721,7 @@ export async function GET() {
         images: [
           "/images/iphone-17-pro-max/iPhone-17-Pro-Max-1.webp",
           "/images/iphone-17-pro-max/iPhone-17-Pro-Max-2.webp",
-          "/images/iphone-17-pro-max/iPhone-17-Pro-Max-3.webp",
-          "/images/iphone-17-pro-max/iPhone-17-Pro-Max-4.webp",
+          "/images/iphone-17-pro-max/iPhone-17-Pro-Max-preview.webp",
         ],
 
         mainImage: "/images/iphone-17-pro-max/iPhone-17-Pro-Max-preview.webp",
