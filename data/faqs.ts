@@ -1,6 +1,6 @@
-import { Faqs } from "@/types/faq";
+import { FAQ } from "@/types/faq";
 
-export const faqs: Faqs[] = [
+export const faqs: FAQ[] = [
   {
     id: 1,
     question: "How long does shipping take?",
