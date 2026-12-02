@@ -7,7 +7,7 @@ import SpotlightSection from "@/components/home/SpotlightSection";
 import ClubSection from "@/components/home/ClubSection";
 import JournalSection from "@/components/home/JournalSection";
 import InfoSection from "@/components/home/InfoSection";
-
+export const dynamic = "force-dynamic";
 
 const Home = () => {
   return <div className="p-5">

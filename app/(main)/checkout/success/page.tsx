@@ -2,8 +2,9 @@
 
 import { CircleCheck } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 
-const Page = () => {
+const SuccessContent = () => {
   const router = useRouter();
   const params = useSearchParams();
   const orderId = params.get("orderId");
@@ -47,6 +48,14 @@ const Page = () => {
         </div>
       </div>
     </div>
+  );
+};
+
+const Page = () => {
+  return (
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <SuccessContent />
+    </Suspense>
   );
 };
 
