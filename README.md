@@ -4,6 +4,25 @@ A responsive e-commerce application built with **Next.js, React, TypeScript, Tai
 
 ---
 
+## Live Demo
+
+**Live Application:** [Tech Store](https://techstore-nextjs.onrender.com)
+
+The application is deployed on Render and connected to MongoDB Atlas.
+
+## Demo Accounts
+
+You can use the following accounts to explore the application:
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin.demo@tech-store.test | AdminDemo2026! |
+| User | user.demo@tech-store.test | UserDemo2026! |
+
+The Admin account provides access to the administrative dashboard, while the User account demonstrates the regular customer experience.
+
+---
+
 ## Screenshots
 
 Screenshots of the application will be added here.
@@ -78,8 +97,8 @@ Follow these steps to run the project locally.
 Make sure you have installed:
 
 - [Node.js](https://nodejs.org/) — a supported LTS version.
-- [pnpm](https://pnpm.io/) or npm.
-- [Docker](https://www.docker.com/) for running MongoDB locally, or an existing MongoDB instance.
+- npm (included with Node.js).
+- [Docker](https://www.docker.com/) for running MongoDB locally, or access to an existing MongoDB instance.
 
 ### 1. Clone the repository
 
@@ -91,13 +110,7 @@ cd techstore-nextjs
 ### 2. Install dependencies
 
 ```bash
-pnpm install
-```
-
-You can also use npm:
-
-```bash
-npm install
+npm ci
 ```
 
 ### 3. Start MongoDB
@@ -126,18 +139,19 @@ Alternatively, you can use a MongoDB Atlas cluster and its connection string.
 
 Create a `.env.local` file in the root directory.
 
-Add the required database and authentication variables:
+Add the required environment variables:
 
 ```env
 MONGODB_URI=mongodb://localhost:27017/tech-store
 NEXTAUTH_SECRET=your_secure_secret
 NEXTAUTH_URL=http://localhost:3000
+NEXT_PUBLIC_API_URL=http://localhost:3000
 ```
 
-Generate a secure authentication secret with:
+Generate a secure authentication secret using Node.js:
 
 ```bash
-openssl rand -base64 32
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 ```
 
 If your environment uses additional services, configure their corresponding environment variables as required.
@@ -145,12 +159,6 @@ If your environment uses additional services, configure their corresponding envi
 **Important:** Never commit `.env.local` or expose private API keys and credentials in the repository.
 
 ### 5. Run the development server
-
-```bash
-pnpm dev
-```
-
-Or with npm:
 
 ```bash
 npm run dev
@@ -171,6 +179,7 @@ Visit:
 - A fresh local database may require initial data before the product catalog can be populated.
 - Do not run database seed or maintenance endpoints against an existing database unless you have reviewed their implementation and backed up your data.
 - Some dashboard and payment-related interfaces are demonstrative and are not connected to complete production workflows.
+- The demo accounts are shared for portfolio demonstration purposes.
 
 ---
 
@@ -178,27 +187,4 @@ Visit:
 
 Potential improvements for future versions include:
 
-- Complete payment gateway integration.
-- Functional site-wide settings management.
-- Enhanced dashboard analytics.
-- Real-time order tracking.
-- Email notifications and newsletter integration.
-- Multi-language support.
-- Progressive Web App (PWA) support.
-- Personalized product recommendations.
-
----
-
-## Live Demo
-
-A live deployment link will be added once the production environment is configured.
-
-## Demo Accounts
-
-Demo account credentials will be provided after the production database and demo users are configured.
-
----
-
-## License
-
-This project is intended for portfolio and educational purposes.
+- Complete payment gateway
